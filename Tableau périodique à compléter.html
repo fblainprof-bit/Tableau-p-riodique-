@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tableau périodique à compléter</title>
+<meta name="claude:search" content="Application de classe : un tableau périodique des éléments limité aux 3 premières lignes (H à Ar), vide au départ. Les élèves choisissent une fiche élément (nom, numéro atomique, configuration électronique, photo, usage) puis la placent dans la bonne case, et peuvent vérifier leurs réponses. Style jeu de puzzle / exercice de chimie.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f7f6f2;--fg:#1d1d1b;--mut:#6b6a66;--card:#fff;--line:#d6d3ca;--acc:#2f5fd0;--ok:#d9f2e0;--okb:#2e9e56;--ko:#fbdcdc;--kob:#d03a3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--fg:#ececea;--mut:#9a9994;--card:#232427;--line:#3a3b3f;--acc:#7da2ff;--ok:#1d3a28;--okb:#4cc07a;--ko:#442424;--kob:#ef6a6a}}
+:root[data-theme="dark"]{--bg:#17181a;--fg:#ececea;--mut:#9a9994;--card:#232427;--line:#3a3b3f;--acc:#7da2ff;--ok:#1d3a28;--okb:#4cc07a;--ko:#442424;--kob:#ef6a6a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;padding:12px}
+h1{font-size:20px;margin:0 0 2px}p.s{margin:0 0 10px;color:var(--mut);font-size:14px}
+.wrap{overflow-x:auto;padding-bottom:6px}
+#grid{display:grid;grid-template-columns:22px repeat(18,minmax(46px,1fr));gap:3px;min-width:860px}
+.h{font-size:11px;color:var(--mut);text-align:center;align-self:center}
+.c{height:62px;border:1.5px dashed var(--line);border-radius:8px;background:transparent;color:var(--fg);padding:2px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.c.f{border:1.5px solid var(--line);background:var(--card)}
+.c.ok{background:var(--ok);border-color:var(--okb)}.c.ko{background:var(--ko);border-color:var(--kob)}
+.c .z{font-size:13px;font-weight:700}.c .n{font-size:9.5px;word-break:break-all;text-align:center}.c .e{font-size:15px}
+.c.hot{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+#bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button.b{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+#msg{font-size:14px;font-weight:600}
+#panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;min-height:96px}
+#panel .row{display:flex;gap:12px}
+.ph{width:84px;height:84px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden;flex:none}
+.ph img{width:100%;height:100%;object-fit:cover}
+#panel h2{font-size:17px;margin:0 0 4px}#panel .k{color:var(--mut);font-size:12px}
+.hint{color:var(--mut);font-size:14px}
+#tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.t{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 6px;font:inherit;cursor:pointer;text-align:center}
+.t.sel{border:2px solid var(--acc)}.t .em{font-size:26px;display:block}.t b{font-size:13px;display:block}.t small{color:var(--mut);font-size:11px}
+h3{font-size:15px;margin:14px 0 6px}
+:root{--f1:#e08a1e;--f2:#8a4fd0;--f3:#1aa3b8}
+.c.fa1{background:color-mix(in srgb,var(--f1) 30%,var(--card));border-color:var(--f1)}
+.c.fa2{background:color-mix(in srgb,var(--f2) 30%,var(--card));border-color:var(--f2)}
+.c.fa3{background:color-mix(in srgb,var(--f3) 30%,var(--card));border-color:var(--f3)}
+.c.fok{outline:3px solid var(--okb)}.c.fko{outline:3px solid var(--kob)}
+#fam{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+#ion{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+#ion .k{color:var(--mut);font-size:12px}
+#ion .fb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.c.isel{box-shadow:0 0 0 3px var(--acc)}.c.iok{box-shadow:0 0 0 3px var(--okb)}.c.iko{box-shadow:0 0 0 3px var(--kob)}
+#fam .fb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#fam button.b{border-bottom-width:4px}
+</style>
+</head>
+<body>
+<h1>Tableau périodique à compléter</h1>
+<p class="s">Périodes 1 à 3. Touchez une fiche, lisez-la, puis touchez la bonne case.</p>
+<div class="wrap"><div id="grid"></div></div>
+<div id="bar"><button class="b p" id="chk">Vérifier</button><button class="b" id="rst">Recommencer</button><span id="msg"></span></div>
+<div id="fam" hidden><b>Étape 2 : les familles</b><div class="hint">Choisissez une famille, puis touchez toutes les cases du tableau qui lui appartiennent (retouchez une case pour l’enlever).</div><div class="fb"><button class="b" id="f1" style="border-bottom-color:var(--f1)">Alcalins</button><button class="b" id="f2" style="border-bottom-color:var(--f2)">Halogènes</button><button class="b" id="f3" style="border-bottom-color:var(--f3)">Gaz rares (nobles)</button></div><div class="fb"><button class="b p" id="fchk">Vérifier les familles</button><button class="b" id="fclr">Effacer</button><span id="fmsg" style="font-size:14px;font-weight:600"></span></div></div>
+<div id="panel"></div>
+<div id="ion" hidden></div>
+<h3>Fiches à placer (<span id="left"></span>)</h3>
+<div id="tray"></div>
+<script>
+var S={1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'};
+function cfg(z){var o=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6]],r=[],n=z;for(var i=0;i<o.length&&n>0;i++){var k=Math.min(o[i][1],n);r.push(o[i][0]+S[k]);n-=k}return r.join(' ')}
+var D=[['Hydrogène','🚀','Carburant des fusées et piles à combustible'],['Hélium','🎈','Gonfler les ballons et les dirigeables'],['Lithium','🔋','Batteries rechargeables (téléphones, voitures)'],['Béryllium','🛰️','Alliages légers pour satellites et avions'],['Bore','🧪','Verre résistant à la chaleur (type Pyrex)'],['Carbone','✏️','Mine de crayon (graphite), diamant, charbon'],['Azote','🌱','Engrais, gaz principal de l’air'],['Oxygène','🫁','Respiration, soudure, hôpitaux'],['Fluor','🦷','Dentifrice (protection des dents)'],['Néon','💡','Enseignes lumineuses'],['Sodium','🧂','Sel de cuisine (avec le chlore)'],['Magnésium','🎆','Feux d’artifice, alliages légers'],['Aluminium','🥫','Canettes, papier alu, cadres de vélo'],['Silicium','💻','Puces électroniques, panneaux solaires'],['Phosphore','🔥','Têtes d’allumettes, engrais'],['Soufre','🌋','Fabrication de l’acide sulfurique, pneus'],['Chlore','🏊','Désinfection de l’eau des piscines'],['Argon','🔆','Gaz de remplissage des ampoules']];
+var cards=D.map(function(d,i){return{z:i+1,name:d[0],em:d[1],use:d[2],cfg:cfg(i+1),photo:null}});
+function pos(z){if(z<=2)return{p:1,c:z==1?1:18};var r=(z-3)%8;return{p:2+Math.floor((z-3)/8),c:r<2?r+1:r+11}}
+var placed={},checked={},sel=null,view=null,order,fam={},famRes={},curFam=null;
+var FAM={1:[3,11],2:[9,17],3:[2,10,18]};
+var ion={},ionRes={},ionSel=null,ionMsg='';
+var SYM='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' ');
+function ionF(z){var q=EXP[z][0];if(q==='0')return'Pas d’ion';var m={'1':'','2':'²','3':'³'};return SYM[z-1]+m[q.slice(1)]+(q[0]==='+'?'⁺':'⁻')}
+var EXP={2:['0','1s²'],3:['+1','1s²'],4:['+2','1s²'],7:['−3','2p⁶'],8:['−2','2p⁶'],9:['−1','2p⁶'],10:['0','2p⁶'],11:['+1','2p⁶'],12:['+2','2p⁶'],13:['+3','2p⁶'],15:['−3','3p⁶'],16:['−2','3p⁶'],17:['−1','3p⁶'],18:['0','3p⁶']};
+var OQ=['0','+1','+2','+3','−1','−2','−3'],OS=['1s²','2p⁶','3p⁶'];
+function famOf(z){for(var f in FAM)if(FAM[f].indexOf(z)>-1)return +f;return 0}
+function shuffle(){order=cards.map(function(c){return c.z});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}}
+shuffle();
+function ph(c){return c.photo?'<img src="'+c.photo+'" alt="">':c.em}
+function render(){
+ var g=document.getElementById('grid'),h='<div></div>';
+ for(var c=1;c<=18;c++)h+='<div class="h">'+c+'</div>';
+ for(var p=1;p<=3;p++)h+='<div class="h" style="grid-column:1;grid-row:'+(p+1)+'">'+p+'</div>';
+ cards.forEach(function(k){var q=pos(k.z),pc=placed[k.z],cl='c',inner='';
+  if(pc){var cd=cards[pc-1];cl+=' f'+(checked[k.z]?' '+checked[k.z]:'');if(fam[k.z])cl+=' fa'+fam[k.z]+(famRes[k.z]?' '+famRes[k.z]:'');if(ionSel===k.z)cl+=' isel';if(ionRes[k.z])cl+=' '+ionRes[k.z];inner='<span class="e">'+(cd.photo?'🖼️':cd.em)+'</span><span class="z">'+cd.z+'</span><span class="n">'+cd.name+'</span>'+(ionRes[k.z]&&EXP[cd.z]?'<span class="n"><b>'+ionF(cd.z)+'</b></span>':(ion[cd.z]&&ion[cd.z].q?'<span class="n"><b>'+ion[cd.z].q+'</b></span>':''))}
+  else if(sel)cl+=' hot';
+  h+='<button class="'+cl+'" data-z="'+k.z+'" style="grid-column:'+(q.c+1)+';grid-row:'+(q.p+1)+'" aria-label="Période '+q.p+', colonne '+q.c+'">'+inner+'</button>'});
+ g.innerHTML=h;
+ var left=order.filter(function(z){return !Object.values(placed).includes(z)});
+ document.getElementById('left').textContent=left.length+' / 18';
+ document.getElementById('tray').innerHTML=left.map(function(z){var c=cards[z-1];return'<button class="t'+(sel===z?' sel':'')+'" data-t="'+z+'"><span class="em">'+(c.photo?'<img src="'+c.photo+'" style="width:36px;height:36px;object-fit:cover;border-radius:6px" alt="">':c.em)+'</span><b>'+c.name+'</b><small>Z = ?</small></button>'}).join('')||'<span class="hint">Toutes les fiches sont placées. Appuyez sur Vérifier !</span>';
+ panel();famUI()}
+function famUI(){var on=Object.keys(placed).length===18;document.getElementById('fam').hidden=!on;document.getElementById('ion').hidden=!on;ionUI();[1,2,3].forEach(function(i){document.getElementById('f'+i).className='b'+(curFam===i?' p':'')})}
+function panel(){
+ var z=sel||view,P=document.getElementById('panel');
+ if(!z){P.innerHTML='<span class="hint">Touchez une fiche ci-dessous pour la lire. Touchez une case remplie pour revoir sa fiche.</span>';return}
+ var c=cards[z-1];
+ P.innerHTML='<div class="row"><div class="ph">'+ph(c)+'</div><div><h2>'+c.name+'</h2><div class="k">Numéro atomique</div><div>'+(sel?'<i>à retrouver</i>':'<b>'+c.z+'</b>')+'</div><div class="k">Configuration électronique</div><div><b>'+c.cfg+'</b></div><div class="k">Usage courant</div><div>'+c.use+'</div></div></div>'
+ +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+ +(sel?'<span class="hint">Touchez une case vide du tableau pour la placer.</span>':'<button class="b" id="rm">Retirer du tableau</button>')
+ +'<label class="b">Changer la photo<input type="file" accept="image/*" id="pf" hidden></label></div>';
+ var rm=document.getElementById('rm');if(rm)rm.onclick=function(){var cz=Object.keys(placed).filter(function(k){return placed[k]===z})[0];delete placed[cz];delete checked[cz];view=null;render()};
+ document.getElementById('pf').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){c.photo=r.result;render()};r.readAsDataURL(f)}}
+document.getElementById('grid').onclick=function(e){var b=e.target.closest('.c');if(!b)return;var cz=+b.dataset.z;
+ if(Object.keys(placed).length===18&&curFam){if(fam[cz]===curFam)delete fam[cz];else fam[cz]=curFam;famRes={};document.getElementById('fmsg').textContent='';render();return}
+ if(placed[cz]){view=placed[cz];sel=null;ionSel=Object.keys(placed).length===18?cz:null}else if(sel){placed[cz]=sel;delete checked[cz];view=null;sel=null}
+ document.getElementById('msg').textContent='';render()};
+document.getElementById('tray').onclick=function(e){var b=e.target.closest('.t');if(!b)return;var z=+b.dataset.t;sel=sel===z?null:z;view=null;render()};
+document.getElementById('chk').onclick=function(){var n=0,ok=0;Object.keys(placed).forEach(function(k){n++;var good=(+k===placed[k]);checked[k]=good?'ok':'ko';if(good)ok++});
+ document.getElementById('msg').textContent=n?(ok+' bonne'+(ok>1?'s':'')+' réponse'+(ok>1?'s':'')+' sur '+n+' placée'+(n>1?'s':'')+(ok===18?' 🎉 Bravo !':'')):'Placez d’abord une fiche.';render()};
+document.getElementById('rst').onclick=function(){placed={};checked={};sel=null;view=null;fam={};famRes={};curFam=null;ion={};ionRes={};ionSel=null;ionMsg='';document.getElementById('fmsg').textContent='';shuffle();document.getElementById('msg').textContent='';render()};
+[1,2,3].forEach(function(i){document.getElementById('f'+i).onclick=function(){curFam=curFam===i?null:i;render()}});
+document.getElementById('fclr').onclick=function(){fam={};famRes={};document.getElementById('fmsg').textContent='';render()};
+document.getElementById('fchk').onclick=function(){var n=0,ok=0,miss=0;famRes={};Object.keys(fam).forEach(function(k){n++;var g=famOf(+k)===fam[k];famRes[k]=g?'fok':'fko';if(g)ok++});
+ [1,2,3].forEach(function(f){FAM[f].forEach(function(z){if(fam[z]!==f)miss++})});
+ var t=n?ok+' bonne'+(ok>1?'s':'')+' sur '+n+' sélectionnée'+(n>1?'s':'')+(miss?' · '+miss+' case'+(miss>1?'s':'')+' oubliée'+(miss>1?'s':''):''):'Sélectionnez des cases.';
+ if(n&&ok===n&&!miss)t+=' 🎉 Bravo !';document.getElementById('fmsg').textContent=t;render()};
+function ionUI(){var I=document.getElementById('ion');if(I.hidden)return;
+ var h='<b>Étape 3 : les ions stables</b><div class="hint">Touchez une case du tableau (si une famille est sélectionnée plus haut, touchez-la à nouveau pour la désélectionner). Quel ion stable cet atome forme-t-il pour remplir sa couche externe ? Quelle couche est alors remplie ?</div>';
+ if(ionSel&&placed[ionSel]){var z=placed[ionSel],c=cards[z-1];
+  if(!EXP[z])h+='<p class="hint">Pas d’ion demandé pour '+c.name+'. Choisissez une autre case.</p>';
+  else{var a=ion[z]||{};
+   h+='<p style="margin:10px 0 0"><b>'+c.name+'</b> : '+c.cfg+'</p><div class="k">Charge de l’ion</div><div class="fb">'+OQ.map(function(q){return'<button class="b'+(a.q===q?' p':'')+'" data-q="'+q+'">'+(q==='0'?'Pas d’ion':q)+'</button>'}).join('')+'</div><div class="k">Couche remplie</div><div class="fb">'+OS.map(function(s){return'<button class="b'+(a.s===s?' p':'')+'" data-s="'+s+'">'+s+'</button>'}).join('')+'</div>'+(ionRes[ionSel]?'<p style="margin:0">Ion correct : <b>'+ionF(z)+'</b></p>':'')}}
+ h+='<div class="fb"><button class="b p" id="ichk">Vérifier les ions</button><button class="b" id="iclr">Effacer</button><span style="font-size:14px;font-weight:600">'+ionMsg+'</span></div>';
+ I.innerHTML=h}
+document.getElementById('ion').onclick=function(e){var b=e.target.closest('button');if(!b)return;var z=ionSel&&placed[ionSel];
+ if(b.dataset.q!==undefined&&z){(ion[z]=ion[z]||{}).q=b.dataset.q;ionRes={};ionMsg=''}
+ else if(b.dataset.s!==undefined&&z){(ion[z]=ion[z]||{}).s=b.dataset.s;ionRes={};ionMsg=''}
+ else if(b.id==='iclr'){ion={};ionRes={};ionMsg=''}
+ else if(b.id==='ichk'){var n=0,ok=0,todo=0;ionRes={};
+  Object.keys(placed).forEach(function(cz){var zz=placed[cz],a=ion[zz];if(!EXP[zz])return;
+   if(a&&a.q&&a.s){n++;var g=a.q===EXP[zz][0]&&a.s===EXP[zz][1];ionRes[cz]=g?'iok':'iko';if(g)ok++}else todo++});
+  ionMsg=n?ok+' bonne'+(ok>1?'s':'')+' sur '+n+(todo?' · '+todo+' à compléter':'')+(!todo&&ok===n?' 🎉 Bravo !':''):'Répondez d’abord pour au moins un élément.'}
+ render()};
+render();
+</script>
+</body>
+</html>
